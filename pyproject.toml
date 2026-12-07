@@ -1,0 +1,22 @@
+[project]
+name = "callmemaybe"
+version = "0.1.0"
+description = "Natural-language-to-function-call translator using constrained decoding."
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.0",
+    "numpy",
+    "llm-sdk",
+]
+
+[tool.uv.sources]
+llm-sdk = { path = "llm_sdk" }
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "flake8",
+    "mypy",
+]
