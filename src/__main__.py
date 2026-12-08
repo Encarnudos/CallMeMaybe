@@ -2,6 +2,7 @@ import argparse
 from .parser import load_functions, load_prompts
 from .parser import write_output
 from .machine import pipeline_cog
+from llm_sdk import Small_LLM_Model
 
 
 def main() -> None:
@@ -17,7 +18,12 @@ def main() -> None:
     args = parser.parse_args()
     functions = load_functions(args.functions_definition)
     prompts = load_prompts(args.input)
-    calls = [pipeline_cog(prompt, functions) for prompt in prompts]
+    model = Small_LLM_Model()
+    seqs = {f.name: model.encode(f.name)[0].tolist() for f in functions}
+    calls = [
+        pipeline_cog(prompt, functions, model, seqs)
+        for prompt in prompts
+    ]
     write_output(args.output, calls)
 
 
