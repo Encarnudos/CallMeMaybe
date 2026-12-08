@@ -23,4 +23,4 @@ class Prompt(BaseModel):
 class OutputCall(BaseModel):
     prompt: str
     name: str
-    parameters: dict[str, float | str]
+    parameters: dict[str, int | float | str]

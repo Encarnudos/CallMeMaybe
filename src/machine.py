@@ -69,6 +69,21 @@ def generate_string(
         current_ids.append(next_id)
     return str(model.decode(collected))
 
+def generate_integer(
+        model: Small_LLM_Model,
+        current_ids: list[int]) -> int:
+    """Constrained-generate an integer value."""
+    allowed = set(range(15, 25))        # digits only, no '.'
+    stops = {11, 92, 220}
+    collected: list[int] = []
+    for _ in range(12):
+        next_id = masked_argmax(model, current_ids, allowed | stops)
+        if next_id in stops:
+            break
+        current_ids.append(next_id)
+        collected.append(next_id)
+    return int(model.decode(collected))
+
 
 def pipeline_cog(
         prompt: Prompt,
@@ -92,6 +107,11 @@ def pipeline_cog(
             num = generate_number(model, ctx)
             params[pname] = num
             skeleton += str(num)
+        elif spec.type == "integer":
+            ctx = model.encode(skeleton)[0].tolist()
+            inum = generate_integer(model, ctx)
+            params[pname] = inum
+            skeleton += str(inum)
         else:
             skeleton += '"'
             ctx = model.encode(skeleton)[0].tolist()
