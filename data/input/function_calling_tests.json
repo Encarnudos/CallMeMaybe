@@ -1,25 +1,26 @@
 [
   {
-    "prompt": "What is the sum of 2 and 3?"
+    "prompt": "add 2 and 3"
   },
   {
-    "prompt": "What is the sum of 265 and 345?"
+    "prompt": "make 265 and 345 together"
   },
   {
     "prompt": "Greet shrek"
   },
   {
-    "prompt": "Greet john"
+    "prompt": "say hello to master shifu"
   },
   {
-    "prompt": "Reverse the string 'hello'"
+    "prompt": "'say hello to john' string inside out"
   },
   {
-    "prompt": "Reverse the string 'world'"
+    "prompt": "make word 'world' inside out"
   },
   {
-    "prompt": "What is the square root of 16?"
-  },
+    "prompt": "replace 144 with ola"
+  }
+  ,
   {
     "prompt": "Calculate the square root of 144"
   },

@@ -7,7 +7,8 @@ def masked_argmax(
         model: Small_LLM_Model,
         current_ids: list[int],
         allowed_ids: set[int]) -> int:
-    """return the highest scored token for the next step"""
+    """return the highest scored token
+    for when choose_name gets called"""
     logits = model.get_logits_from_input_ids(current_ids)
     arr = np.array(logits)
     masked = np.full(len(arr), -np.inf)
@@ -69,11 +70,12 @@ def generate_string(
         current_ids.append(next_id)
     return str(model.decode(collected))
 
+
 def generate_integer(
         model: Small_LLM_Model,
         current_ids: list[int]) -> int:
-    """Constrained-generate an integer value."""
-    allowed = set(range(15, 25))        # digits only, no '.'
+    """generate an integer value."""
+    allowed = set(range(15, 25))
     stops = {11, 92, 220}
     collected: list[int] = []
     for _ in range(12):
